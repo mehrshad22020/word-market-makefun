@@ -49,7 +49,7 @@ node serve.ts
 
 Or open `game/index.html` directly from a static host. The game is one
 page plus ES modules under `game/src/`, with a built-in dictionary of
-2,981 words — everything runs offline.
+5,000 words — everything runs offline.
 
 Screenshot scenes (used for `screenshots/`): `?shot=start`, `?shot=play`,
 `?shot=end` (each takes an optional `&seed=`).
@@ -57,7 +57,7 @@ Screenshot scenes (used for `screenshots/`): `?shot=start`, `?shot=play`,
 ## Files
 
 - `game/index.html` + `game/style.css` — the page and the trading-floor look
-- `game/src/words.js` — the built-in 2,981-word dictionary
+- `game/src/words.js` — the built-in 5,000-word dictionary
 - `game/src/market.js` — letter prices, ticks, floods, news events
 - `game/src/game.js` — days, coins, hand, streaks, targets, clock
 - `game/src/render.js` — everything the player sees

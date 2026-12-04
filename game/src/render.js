@@ -2,6 +2,7 @@
 // state after every move and every tick, so what is on screen is always
 // what the rules just did. No rules live here: game.js decides, this draws.
 import { BASE_PRICE, LETTERS } from './market.js';
+import { WORDS } from './words.js';
 import { DAY_BONUS, DAY_TARGETS, SCREEN_DAY, SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE, currentValue, currentWord, dayTarget, isDoubleTime } from './game.js';
 
 const $ = (id) => document.getElementById(id);
@@ -109,7 +110,7 @@ function titleScreen(state) {
       </div>
       <button class="btn big" data-action="start">OPEN THE MARKET ▶</button>
       <p class="best">${state.best > 0 ? `Best run so far: ${coin(state.best)} in total sales` : 'No run yet — the market is waiting.'}</p>
-      <p class="fine">2,981 words in the book · plays offline · nothing to install</p>
+      <p class="fine">${WORDS.length.toLocaleString('en-US')} words in the book · plays offline · nothing to install</p>
     </div>
   </section>`;
 }
@@ -176,5 +177,5 @@ export function render(state) {
   ${state.screen === SCREEN_PLAY ? playBoard(state) : ''}
   ${state.screen === SCREEN_DAY ? playBoard(state) + dayScreen(state) : ''}
   ${state.screen === SCREEN_OVER ? playBoard(state) + overScreen(state) : ''}
-  <footer>WORD MARKET — a word game where letters are stocks · 2,981 words · no network, no install</footer>`;
+  <footer>WORD MARKET — a word game where letters are stocks · ${WORDS.length.toLocaleString('en-US')} words · no network, no install</footer>`;
 }
